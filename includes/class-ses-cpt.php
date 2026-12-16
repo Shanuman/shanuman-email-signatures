@@ -45,7 +45,7 @@ class SES_CPT {
 	public static function get_default_config() {
 		return array(
 			'layout'       => 'classic-horizontal',
-			'accent_color' => '#b45309',
+			'accent_color' => '#a8640a',
 			'text_color'   => '#1e293b',
 			'muted_color'  => '#64748b',
 			'font_family'  => 'sans',
@@ -97,6 +97,14 @@ class SES_CPT {
 			SES_VERSION . '.' . filemtime( SES_PATH . 'assets/js/admin-builder.js' ),
 			true
 		);
+		wp_localize_script(
+			'ses-admin-builder',
+			'sesAdminData',
+			array(
+				'placeholderHeadshot' => SES_URL . 'assets/img/placeholder-headshot.png',
+				'placeholderBanner'   => SES_URL . 'assets/img/placeholder-banner.png',
+			)
+		);
 	}
 
 	public static function render_admin_header() {
@@ -130,7 +138,7 @@ class SES_CPT {
 		wp_nonce_field( 'ses_save_signature', 'ses_signature_nonce' );
 		$c       = self::get_config( $post->ID );
 		$layouts = SES_Renderer::get_layouts();
-		$preview = SES_Renderer::render_html( $c, $post->ID );
+		$preview = SES_Renderer::render_html( $c, $post->ID, true );
 		?>
 		<div class="ses-builder-grid" id="ses-builder-root">
 			<div class="ses-builder-form">
@@ -224,10 +232,12 @@ class SES_CPT {
 								<input type="url" id="ses_logo_url" name="ses_config[logo_url]" value="<?php echo esc_attr( $c['logo_url'] ); ?>" data-ses-live placeholder="https://...">
 								<button type="button" class="button ses-media-btn" data-target="ses_logo_url"><?php esc_html_e( 'Choose', 'shanuman-email-signatures' ); ?></button>
 							</div>
+							<p class="description ses-field-hint"><?php esc_html_e( 'Recommended: 200 × 200 px square PNG or JPG (2× retina). Avoid SVG for Outlook compatibility.', 'shanuman-email-signatures' ); ?></p>
 						</div>
 						<div class="ses-field">
-							<label for="ses_logo_width"><?php esc_html_e( 'Logo Width (px)', 'shanuman-email-signatures' ); ?></label>
+							<label for="ses_logo_width"><?php esc_html_e( 'Logo / Headshot Display Width (px)', 'shanuman-email-signatures' ); ?></label>
 							<input type="number" id="ses_logo_width" name="ses_config[logo_width]" min="32" max="220" value="<?php echo esc_attr( $c['logo_width'] ); ?>" data-ses-live>
+							<p class="description ses-field-hint"><?php esc_html_e( 'Typical display width: 64–96 px (84 px default) to keep signature under 460 px wide.', 'shanuman-email-signatures' ); ?></p>
 						</div>
 					</div>
 					<div class="ses-field-row">
@@ -237,10 +247,12 @@ class SES_CPT {
 								<input type="url" id="ses_banner_url" name="ses_config[banner_url]" value="<?php echo esc_attr( $c['banner_url'] ); ?>" data-ses-live placeholder="Optional banner image">
 								<button type="button" class="button ses-media-btn" data-target="ses_banner_url"><?php esc_html_e( 'Choose', 'shanuman-email-signatures' ); ?></button>
 							</div>
+							<p class="description ses-field-hint"><?php esc_html_e( 'Recommended: 920 × 160 px PNG or JPG (locks automatically to 460 px signature width).', 'shanuman-email-signatures' ); ?></p>
 						</div>
 						<div class="ses-field">
 							<label for="ses_banner_link"><?php esc_html_e( 'Banner Click URL', 'shanuman-email-signatures' ); ?></label>
 							<input type="url" id="ses_banner_link" name="ses_config[banner_link]" value="<?php echo esc_attr( $c['banner_link'] ); ?>" data-ses-live placeholder="https://...">
+							<p class="description ses-field-hint"><?php esc_html_e( 'Optional landing page or calendar booking URL when recipients click the banner.', 'shanuman-email-signatures' ); ?></p>
 						</div>
 					</div>
 					<div class="ses-field-row">

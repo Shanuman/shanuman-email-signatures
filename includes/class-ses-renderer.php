@@ -22,13 +22,17 @@ class SES_Renderer {
 
 	/**
 	 * Renders a universally compatible, table-based HTML email signature with 100% inline CSS.
+	 *
+	 * @param array $config            Saved configuration.
+	 * @param int   $post_id           Optional signature post ID.
+	 * @param bool  $use_placeholders  Whether blank image fields should show neutral preview placeholders.
 	 */
-	public static function render_html( $config, $post_id = 0 ) {
+	public static function render_html( $config, $post_id = 0, $use_placeholders = false ) {
 		$d = SES_CPT::get_default_config();
 		$c = wp_parse_args( is_array( $config ) ? $config : array(), $d );
 
 		$layout      = sanitize_key( $c['layout'] ?? 'classic-horizontal' );
-		$accent      = sanitize_hex_color( $c['accent_color'] ?? '#b45309' ) ?: '#b45309';
+		$accent      = sanitize_hex_color( $c['accent_color'] ?? '#a8640a' ) ?: '#a8640a';
 		$text_color  = sanitize_hex_color( $c['text_color'] ?? '#1e293b' ) ?: '#1e293b';
 		$muted_color = sanitize_hex_color( $c['muted_color'] ?? '#64748b' ) ?: '#64748b';
 		$font_family = self::safe_font_stack( $c['font_family'] ?? 'sans' );
@@ -48,24 +52,31 @@ class SES_Renderer {
 		$banner_lnk = esc_url( $c['banner_link'] ?? '' );
 		$disclaimer = esc_html( $c['disclaimer'] ?? '' );
 
+		if ( $use_placeholders && '' === $logo_url ) {
+			$logo_url = esc_url( SES_URL . 'assets/img/placeholder-headshot.png' );
+		}
+		if ( $use_placeholders && '' === $banner_url ) {
+			$banner_url = esc_url( SES_URL . 'assets/img/placeholder-banner.png' );
+		}
+
 		// Contact lines
 		$contact_parts = array();
 		if ( $phone !== '' ) {
 			$tel_href        = 'tel:' . preg_replace( '/[^0-9+\-]/', '', $c['phone'] );
-			$contact_parts[] = '<span style="color:' . $muted_color . ';">P:</span> <a href="' . esc_url( $tel_href ) . '" style="color:' . $text_color . ';text-decoration:none;">' . $phone . '</a>';
+			$contact_parts[] = '<span data-ses-role="muted" style="color:' . $muted_color . ';">P:</span> <a data-ses-role="text" href="' . esc_url( $tel_href ) . '" style="color:' . $text_color . ';text-decoration:none;">' . $phone . '</a>';
 		}
 		if ( $mobile !== '' ) {
 			$mob_href        = 'tel:' . preg_replace( '/[^0-9+\-]/', '', $c['mobile'] );
-			$contact_parts[] = '<span style="color:' . $muted_color . ';">M:</span> <a href="' . esc_url( $mob_href ) . '" style="color:' . $text_color . ';text-decoration:none;">' . $mobile . '</a>';
+			$contact_parts[] = '<span data-ses-role="muted" style="color:' . $muted_color . ';">M:</span> <a data-ses-role="text" href="' . esc_url( $mob_href ) . '" style="color:' . $text_color . ';text-decoration:none;">' . $mobile . '</a>';
 		}
 
 		$web_parts = array();
 		if ( $email !== '' ) {
-			$web_parts[] = '<a href="mailto:' . esc_attr( $email ) . '" style="color:' . $accent . ';text-decoration:none;">' . esc_html( $email ) . '</a>';
+			$web_parts[] = '<a data-ses-role="accent" href="mailto:' . esc_attr( $email ) . '" style="color:' . $accent . ';text-decoration:none;">' . esc_html( $email ) . '</a>';
 		}
 		if ( $website !== '' ) {
 			$display_url = preg_replace( '#^https?://#i', '', rtrim( $website, '/' ) );
-			$web_parts[] = '<a href="' . $website . '" style="color:' . $accent . ';text-decoration:none;">' . esc_html( $display_url ) . '</a>';
+			$web_parts[] = '<a data-ses-role="accent" href="' . $website . '" style="color:' . $accent . ';text-decoration:none;">' . esc_html( $display_url ) . '</a>';
 		}
 
 		// Social links
@@ -78,26 +89,26 @@ class SES_Renderer {
 		) as $key => $label ) {
 			$u = esc_url( $c[ $key ] ?? '' );
 			if ( $u !== '' ) {
-				$socials[] = '<a href="' . $u . '" style="color:' . $accent . ';text-decoration:none;font-weight:600;font-size:12px;">' . esc_html( $label ) . '</a>';
+				$socials[] = '<a data-ses-role="accent" href="' . $u . '" style="color:' . $accent . ';text-decoration:none;font-weight:600;font-size:12px;">' . esc_html( $label ) . '</a>';
 			}
 		}
 
 		$details_html = '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-family:' . $font_family . ';font-size:13px;line-height:1.45;color:' . $text_color . ';">';
 		if ( $name !== '' ) {
-			$details_html .= '<tr><td style="padding:0 0 2px 0;font-size:16px;font-weight:700;color:' . $text_color . ';line-height:1.25;">' . $name . '</td></tr>';
+			$details_html .= '<tr><td data-ses-role="text" style="padding:0 0 2px 0;font-size:16px;font-weight:700;color:' . $text_color . ';line-height:1.25;">' . $name . '</td></tr>';
 		}
 		if ( $role !== '' || $company !== '' ) {
 			$sub = trim( $role . ( $role !== '' && $company !== '' ? ' &bull; ' : '' ) . $company );
-			$details_html .= '<tr><td style="padding:0 0 8px 0;font-size:13px;font-weight:600;color:' . $accent . ';line-height:1.3;">' . $sub . '</td></tr>';
+			$details_html .= '<tr><td data-ses-role="accent" style="padding:0 0 8px 0;font-size:13px;font-weight:600;color:' . $accent . ';line-height:1.3;">' . $sub . '</td></tr>';
 		}
 		if ( ! empty( $contact_parts ) ) {
-			$details_html .= '<tr><td style="padding:0 0 2px 0;font-size:12.5px;color:' . $text_color . ';">' . implode( ' &nbsp;|&nbsp; ', $contact_parts ) . '</td></tr>';
+			$details_html .= '<tr><td data-ses-role="text" style="padding:0 0 2px 0;font-size:12.5px;color:' . $text_color . ';">' . implode( ' &nbsp;|&nbsp; ', $contact_parts ) . '</td></tr>';
 		}
 		if ( ! empty( $web_parts ) ) {
 			$details_html .= '<tr><td style="padding:0 0 2px 0;font-size:12.5px;">' . implode( ' &nbsp;|&nbsp; ', $web_parts ) . '</td></tr>';
 		}
 		if ( $address !== '' ) {
-			$details_html .= '<tr><td style="padding:2px 0 0 0;font-size:12px;color:' . $muted_color . ';">' . $address . '</td></tr>';
+			$details_html .= '<tr><td data-ses-role="muted" style="padding:2px 0 0 0;font-size:12px;color:' . $muted_color . ';">' . $address . '</td></tr>';
 		}
 		if ( ! empty( $socials ) ) {
 			$details_html .= '<tr><td style="padding:8px 0 0 0;font-size:12px;">' . implode( ' &nbsp;&middot;&nbsp; ', $socials ) . '</td></tr>';
@@ -126,7 +137,7 @@ class SES_Renderer {
 			}
 			$body_table .= $details_html . '</td></tr></table>';
 		} elseif ( 'executive-card' === $layout ) {
-			$body_table .= '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-family:' . $font_family . ';border:1px solid #e2e8f0;border-top:3px solid ' . $accent . ';border-radius:8px;background-color:#ffffff;"><tr>';
+			$body_table .= '<table data-ses-role="card" role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-family:' . $font_family . ';border:1px solid #e2e8f0;border-top:3px solid ' . $accent . ';border-radius:8px;background-color:#ffffff;"><tr>';
 			if ( $logo_img !== '' ) {
 				$body_table .= '<td style="padding:14px 14px 14px 16px;vertical-align:top;">' . $logo_img . '</td>';
 				$body_table .= '<td style="padding:14px 18px 14px 4px;vertical-align:top;">' . $details_html . '</td>';
@@ -147,7 +158,7 @@ class SES_Renderer {
 		}
 
 		// Optional promo / seasonal banner + legal disclaimer
-		$out = '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-family:' . $font_family . ';max-width:560px;">';
+		$out = '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-family:' . $font_family . ';width:100%;max-width:460px;">';
 		$out .= '<tr><td>' . $body_table . '</td></tr>';
 
 		if ( $banner_url !== '' ) {
@@ -159,7 +170,7 @@ class SES_Renderer {
 		}
 
 		if ( $disclaimer !== '' ) {
-			$out .= '<tr><td style="padding:10px 0 0 0;font-size:11px;line-height:1.4;color:' . $muted_color . ';">' . $disclaimer . '</td></tr>';
+			$out .= '<tr><td data-ses-role="muted" style="padding:10px 0 0 0;font-size:11px;line-height:1.4;color:' . $muted_color . ';">' . $disclaimer . '</td></tr>';
 		}
 
 		$out .= '</table>';

@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Shanuman Email Signatures — WP Admin UI (Warm Amber/Copper: #b45309)
+   Shanuman Email Signatures — WP Admin UI (Desert Ochre: #a8640a)
    ========================================================================== */
 :root {
-	--ses-accent: #b45309;
-	--ses-accent-dark: #92400e;
-	--ses-accent-soft: #fffbeb;
+	--ses-accent: #a8640a;
+	--ses-accent-dark: #824c07;
+	--ses-accent-soft: #fef8eb;
 	--ses-border: #e5dfd5;
 	--ses-ink: #0f172a;
 	--ses-muted: #64748b;
@@ -129,6 +129,13 @@
 	gap: 6px;
 }
 
+.ses-field-hint {
+	margin: 4px 0 0 !important;
+	font-size: 11.5px !important;
+	line-height: 1.4 !important;
+	color: var(--ses-muted) !important;
+}
+
 .ses-preview-sticky {
 	position: sticky;
 	top: 42px;
@@ -202,6 +209,25 @@
 
 .ses-email-canvas.is-dark .ses-email-mock-body > p {
 	color: #94a3b8;
+}
+
+/* Simulate how Gmail / Apple Mail / Outlook Dark Mode invert dark inline text colours */
+.ses-email-canvas.is-dark #ses-live-output [data-ses-role="text"],
+.ses-email-canvas.is-dark #ses-live-output [data-ses-role="text"] a {
+	color: #f1f5f9 !important;
+}
+
+.ses-email-canvas.is-dark #ses-live-output [data-ses-role="muted"] {
+	color: #94a3b8 !important;
+}
+
+.ses-email-canvas.is-dark #ses-live-output [data-ses-role="accent"] {
+	color: #fbbf24 !important;
+}
+
+.ses-email-canvas.is-dark #ses-live-output [data-ses-role="card"] {
+	background-color: #1e293b !important;
+	border-color: #334155 !important;
 }
 
 .ses-export-actions {
