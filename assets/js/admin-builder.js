@@ -127,6 +127,16 @@
 		}
 		out += '</table>';
 
+		if (layout === 'studio-badge-card') {
+			out = '<table' + (isPreview ? ' data-ses-role="card"' : '') + ' role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:460px;background-color:#fef8eb;border:1px solid #fde68a;border-left:4px solid ' + esc(accent) + ';border-radius:8px;"><tr><td style="padding:14px 16px;">' + out + '</td></tr></table>';
+		} else if (layout === 'compact-divider-box') {
+			out = '<table' + (isPreview ? ' data-ses-role="card"' : '') + ' role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:460px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:8px;"><tr><td style="padding:14px 16px;">' + out + '</td></tr></table>';
+		} else if (layout === 'modern-split-pill') {
+			out = '<table' + (isPreview ? ' data-ses-role="card"' : '') + ' role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:460px;background-color:#ffffff;border:1px solid #cbd5e1;border-top:4px solid ' + esc(accent) + ';border-bottom:2px solid #0f172a;border-radius:8px;"><tr><td style="padding:14px 16px;">' + out + '</td></tr></table>';
+		} else if (layout === 'minimal-monogram-strip') {
+			out = '<table' + (isPreview ? ' data-ses-role="card"' : '') + ' role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:460px;background-color:#faf7f2;border:1px solid #e5dfd5;border-top:3px solid #0f172a;border-radius:8px;"><tr><td style="padding:14px 16px;">' + out + '</td></tr></table>';
+		}
+
 		return out;
 	}
 
