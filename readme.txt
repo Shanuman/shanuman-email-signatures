@@ -24,6 +24,19 @@ Every signature is generated using pure, nested `<table>` HTML with 100% inline 
 * **WordPress Media Library Integration:** Host your logo, headshot, and optional promo banner directly on your own WordPress domain.
 * **Zero Bloat:** Pure vanilla JavaScript, zero frontend asset loading, and private `ses_signature` storage.
 
+== Installation ==
+
+1. Upload `shanuman-email-signatures.zip` via **Plugins > Add New > Upload Plugin**.
+2. Activate the plugin through the **Plugins** menu in WordPress.
+3. Go to **Email Signatures > Add New Email Signature**, configure your layout, brand colours, contact details, and Media Library images, then click **Copy Signature (Gmail / Outlook)**, **Copy Raw HTML**, or **Download .html**.
+
+== Screenshots ==
+
+1. Split-screen Email Signature Builder in Desktop Light Mode with live 460px preview and 1-click Copy Signature, Copy Raw HTML, and Download `.html` actions.
+2. Live Dark Mode preview toggle for checking signature legibility in Gmail, Apple Mail, and Outlook Dark Mode.
+3. Mobile (360px) preview using the Compact Left Accent Bar layout alongside brand colour pickers and WordPress Media Library image selectors.
+4. All Email Signatures WordPress admin overview displaying saved signature profiles, roles, and active layouts.
+
 == Changelog ==
 
 = 1.0.0 =
