@@ -1,55 +1,56 @@
 /* ==========================================================================
    Shanuman Email Signatures — WP Admin UI (Desert Ochre: #a8640a)
+   Scoped strictly to the shanes_signature admin screens.
    ========================================================================== */
-:root {
-	--ses-accent: #a8640a;
-	--ses-accent-dark: #824c07;
-	--ses-accent-soft: #fef8eb;
-	--ses-border: #e5dfd5;
-	--ses-ink: #0f172a;
-	--ses-muted: #64748b;
+body.post-type-shanes_signature {
+	--shanes-accent: #a8640a;
+	--shanes-accent-dark: #824c07;
+	--shanes-accent-soft: #fef8eb;
+	--shanes-border: #e5dfd5;
+	--shanes-ink: #0f172a;
+	--shanes-muted: #64748b;
 }
 
-.ses-admin-header {
+.shanes-admin-header {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	gap: 16px;
 	flex-wrap: wrap;
 	background: #ffffff;
-	border: 1px solid var(--ses-border);
+	border: 1px solid var(--shanes-border);
 	border-radius: 12px;
 	padding: 18px 22px;
 	margin: 14px 0 18px;
 	box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
 }
 
-.ses-admin-header h1 {
+.shanes-admin-header h1 {
 	margin: 0 0 4px;
 	padding: 0;
 	font-size: 20px;
 	font-weight: 600;
-	color: var(--ses-ink);
+	color: var(--shanes-ink);
 }
 
-.ses-admin-header p {
+.shanes-admin-header p {
 	margin: 0;
-	color: var(--ses-muted);
+	color: var(--shanes-muted);
 	font-size: 13px;
 }
 
-.ses-version-pill {
+.shanes-version-pill {
 	display: inline-block;
 	padding: 4px 11px;
 	border-radius: 999px;
-	background: var(--ses-accent-soft);
-	color: var(--ses-accent);
+	background: var(--shanes-accent-soft);
+	color: var(--shanes-accent);
 	border: 1px solid #fde68a;
 	font-size: 12px;
 	font-weight: 600;
 }
 
-.ses-builder-grid {
+.shanes-builder-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
 	gap: 20px;
@@ -57,46 +58,46 @@
 }
 
 @media (max-width: 1120px) {
-	.ses-builder-grid {
+	.shanes-builder-grid {
 		grid-template-columns: 1fr;
 	}
 }
 
-.ses-card {
+.shanes-card {
 	background: #ffffff;
-	border: 1px solid var(--ses-border);
-	border-top: 3px solid var(--ses-accent);
+	border: 1px solid var(--shanes-border);
+	border-top: 3px solid var(--shanes-accent);
 	border-radius: 10px;
 	padding: 16px 18px;
 	margin-bottom: 16px;
 }
 
-.ses-card h3 {
+.shanes-card h3 {
 	margin: 0 0 12px;
 	font-size: 14.5px;
 	font-weight: 600;
-	color: var(--ses-ink);
+	color: var(--shanes-ink);
 }
 
-.ses-field-row {
+.shanes-field-row {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 12px;
 	margin-bottom: 10px;
 }
 
-.ses-colors-row {
+.shanes-colors-row {
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 @media (max-width: 680px) {
-	.ses-field-row,
-	.ses-colors-row {
+	.shanes-field-row,
+	.shanes-colors-row {
 		grid-template-columns: 1fr;
 	}
 }
 
-.ses-field label {
+.shanes-field label {
 	display: block;
 	font-size: 12px;
 	font-weight: 600;
@@ -104,18 +105,18 @@
 	margin-bottom: 4px;
 }
 
-.ses-field input[type="text"],
-.ses-field input[type="email"],
-.ses-field input[type="url"],
-.ses-field input[type="number"],
-.ses-field select,
-.ses-field textarea {
+.shanes-field input[type="text"],
+.shanes-field input[type="email"],
+.shanes-field input[type="url"],
+.shanes-field input[type="number"],
+.shanes-field select,
+.shanes-field textarea {
 	width: 100%;
 	max-width: 100%;
 	box-sizing: border-box;
 }
 
-.ses-field input[type="color"] {
+.shanes-field input[type="color"] {
 	width: 48px;
 	height: 32px;
 	padding: 2px;
@@ -124,29 +125,29 @@
 	cursor: pointer;
 }
 
-.ses-media-row {
+.shanes-media-row {
 	display: flex;
 	gap: 6px;
 }
 
-.ses-field-hint {
+.shanes-field-hint {
 	margin: 4px 0 0 !important;
 	font-size: 11.5px !important;
 	line-height: 1.4 !important;
-	color: var(--ses-muted) !important;
+	color: var(--shanes-muted) !important;
 }
 
-.ses-preview-sticky {
+.shanes-preview-sticky {
 	position: sticky;
 	top: 42px;
 	background: #ffffff;
-	border: 1px solid var(--ses-border);
-	border-top: 3px solid var(--ses-accent);
+	border: 1px solid var(--shanes-border);
+	border-top: 3px solid var(--shanes-accent);
 	border-radius: 10px;
 	padding: 16px 18px;
 }
 
-.ses-preview-toolbar {
+.shanes-preview-toolbar {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -155,13 +156,13 @@
 	margin-bottom: 12px;
 }
 
-.ses-preview-modes .button.is-active {
-	background: var(--ses-accent);
-	border-color: var(--ses-accent);
+.shanes-preview-modes .button.is-active {
+	background: var(--shanes-accent);
+	border-color: var(--shanes-accent);
 	color: #ffffff;
 }
 
-.ses-email-canvas {
+.shanes-email-canvas {
 	border: 1px solid #cbd5e1;
 	border-radius: 10px;
 	background: #ffffff;
@@ -170,17 +171,17 @@
 	margin: 0 auto 14px;
 }
 
-.ses-email-canvas.is-mobile {
+.shanes-email-canvas.is-mobile {
 	max-width: 360px;
 }
 
-.ses-email-canvas.is-dark {
+.shanes-email-canvas.is-dark {
 	background: #0f172a;
 	border-color: #334155;
 	color: #e2e8f0;
 }
 
-.ses-email-mock-hdr {
+.shanes-email-mock-hdr {
 	display: flex;
 	gap: 14px;
 	flex-wrap: wrap;
@@ -191,63 +192,63 @@
 	color: #475569;
 }
 
-.ses-email-canvas.is-dark .ses-email-mock-hdr {
+.shanes-email-canvas.is-dark .shanes-email-mock-hdr {
 	background: #1e293b;
 	border-bottom-color: #334155;
 	color: #cbd5e1;
 }
 
-.ses-email-mock-body {
+.shanes-email-mock-body {
 	padding: 16px 16px 20px;
 	font-size: 13px;
 }
 
-.ses-email-mock-body > p {
+.shanes-email-mock-body > p {
 	margin: 0 0 16px;
 	color: #475569;
 }
 
-.ses-email-canvas.is-dark .ses-email-mock-body > p {
+.shanes-email-canvas.is-dark .shanes-email-mock-body > p {
 	color: #94a3b8;
 }
 
 /* Simulate how Gmail / Apple Mail / Outlook Dark Mode invert dark inline text colours */
-.ses-email-canvas.is-dark #ses-live-output [data-ses-role="text"],
-.ses-email-canvas.is-dark #ses-live-output [data-ses-role="text"] a {
+.shanes-email-canvas.is-dark #shanes-live-output [data-shanes-role="text"],
+.shanes-email-canvas.is-dark #shanes-live-output [data-shanes-role="text"] a {
 	color: #f1f5f9 !important;
 }
 
-.ses-email-canvas.is-dark #ses-live-output [data-ses-role="muted"] {
+.shanes-email-canvas.is-dark #shanes-live-output [data-shanes-role="muted"] {
 	color: #94a3b8 !important;
 }
 
-.ses-email-canvas.is-dark #ses-live-output [data-ses-role="accent"] {
+.shanes-email-canvas.is-dark #shanes-live-output [data-shanes-role="accent"] {
 	color: #fbbf24 !important;
 }
 
-.ses-email-canvas.is-dark #ses-live-output [data-ses-role="card"] {
+.shanes-email-canvas.is-dark #shanes-live-output [data-shanes-role="card"] {
 	background-color: #1e293b !important;
 	border-color: #334155 !important;
 }
 
-.ses-export-actions {
+.shanes-export-actions {
 	display: flex;
 	gap: 8px;
 	flex-wrap: wrap;
 }
 
-.ses-export-actions .button-primary {
-	background: var(--ses-accent);
-	border-color: var(--ses-accent);
+.shanes-export-actions .button-primary {
+	background: var(--shanes-accent);
+	border-color: var(--shanes-accent);
 }
 
-.ses-export-actions .button-primary:hover,
-.ses-export-actions .button-primary:focus {
-	background: var(--ses-accent-dark);
-	border-color: var(--ses-accent-dark);
+.shanes-export-actions .button-primary:hover,
+.shanes-export-actions .button-primary:focus {
+	background: var(--shanes-accent-dark);
+	border-color: var(--shanes-accent-dark);
 }
 
-.ses-copy-status {
+.shanes-copy-status {
 	margin: 8px 0 0;
 	min-height: 18px;
 	font-weight: 600;

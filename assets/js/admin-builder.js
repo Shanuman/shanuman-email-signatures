@@ -1,12 +1,12 @@
 (function () {
 	'use strict';
 
-	var root = document.getElementById('ses-builder-root');
+	var root = document.getElementById('shanes-builder-root');
 	if (!root) return;
 
-	var outputEl = document.getElementById('ses-live-output');
-	var canvasEl = document.getElementById('ses-email-canvas');
-	var statusEl = document.getElementById('ses-copy-status');
+	var outputEl = document.getElementById('shanes-live-output');
+	var canvasEl = document.getElementById('shanes-email-canvas');
+	var statusEl = document.getElementById('shanes-copy-status');
 
 	var FONT_STACKS = {
 		sans: 'Arial, Helvetica, sans-serif',
@@ -29,55 +29,55 @@
 	}
 
 	function buildHtml(isPreview) {
-		var layout = val('ses_layout') || 'classic-horizontal';
-		var font = FONT_STACKS[val('ses_font_family')] || FONT_STACKS.sans;
-		var accent = val('ses_accent_color') || '#a8640a';
-		var textCol = val('ses_text_color') || '#1e293b';
-		var mutedCol = val('ses_muted_color') || '#64748b';
+		var layout = val('shanes_layout') || 'classic-horizontal';
+		var font = FONT_STACKS[val('shanes_font_family')] || FONT_STACKS.sans;
+		var accent = val('shanes_accent_color') || '#a8640a';
+		var textCol = val('shanes_text_color') || '#1e293b';
+		var mutedCol = val('shanes_muted_color') || '#64748b';
 
-		var name = val('ses_full_name');
-		var role = val('ses_job_title');
-		var company = val('ses_company');
-		var phone = val('ses_phone');
-		var mobile = val('ses_mobile');
-		var email = val('ses_email');
-		var website = val('ses_website');
-		var address = val('ses_address');
+		var name = val('shanes_full_name');
+		var role = val('shanes_job_title');
+		var company = val('shanes_company');
+		var phone = val('shanes_phone');
+		var mobile = val('shanes_mobile');
+		var email = val('shanes_email');
+		var website = val('shanes_website');
+		var address = val('shanes_address');
 
-		var logoUrl = val('ses_logo_url');
-		var logoW = Math.max(32, Math.min(220, parseInt(val('ses_logo_width') || '84', 10) || 84));
-		var bannerUrl = val('ses_banner_url');
-		var bannerLink = val('ses_banner_link');
-		var disclaimer = val('ses_disclaimer');
+		var logoUrl = val('shanes_logo_url');
+		var logoW = Math.max(32, Math.min(220, parseInt(val('shanes_logo_width') || '84', 10) || 84));
+		var bannerUrl = val('shanes_banner_url');
+		var bannerLink = val('shanes_banner_link');
+		var disclaimer = val('shanes_disclaimer');
 
-		if (isPreview && typeof sesAdminData !== 'undefined') {
-			if (!logoUrl && sesAdminData.placeholderHeadshot) logoUrl = sesAdminData.placeholderHeadshot;
-			if (!bannerUrl && sesAdminData.placeholderBanner) bannerUrl = sesAdminData.placeholderBanner;
+		if (isPreview && typeof shanesAdminData !== 'undefined') {
+			if (!logoUrl && shanesAdminData.placeholderHeadshot) logoUrl = shanesAdminData.placeholderHeadshot;
+			if (!bannerUrl && shanesAdminData.placeholderBanner) bannerUrl = shanesAdminData.placeholderBanner;
 		}
 
 		var contactParts = [];
-		if (phone) contactParts.push('<span' + (isPreview ? ' data-ses-role="muted"' : '') + ' style="color:' + esc(mutedCol) + ';">P:</span> <a' + (isPreview ? ' data-ses-role="text"' : '') + ' href="tel:' + esc(phone.replace(/[^0-9+\-]/g, '')) + '" style="color:' + esc(textCol) + ';text-decoration:none;">' + esc(phone) + '</a>');
-		if (mobile) contactParts.push('<span' + (isPreview ? ' data-ses-role="muted"' : '') + ' style="color:' + esc(mutedCol) + ';">M:</span> <a' + (isPreview ? ' data-ses-role="text"' : '') + ' href="tel:' + esc(mobile.replace(/[^0-9+\-]/g, '')) + '" style="color:' + esc(textCol) + ';text-decoration:none;">' + esc(mobile) + '</a>');
+		if (phone) contactParts.push('<span' + (isPreview ? ' data-shanes-role="muted"' : '') + ' style="color:' + esc(mutedCol) + ';">P:</span> <a' + (isPreview ? ' data-shanes-role="text"' : '') + ' href="tel:' + esc(phone.replace(/[^0-9+\-]/g, '')) + '" style="color:' + esc(textCol) + ';text-decoration:none;">' + esc(phone) + '</a>');
+		if (mobile) contactParts.push('<span' + (isPreview ? ' data-shanes-role="muted"' : '') + ' style="color:' + esc(mutedCol) + ';">M:</span> <a' + (isPreview ? ' data-shanes-role="text"' : '') + ' href="tel:' + esc(mobile.replace(/[^0-9+\-]/g, '')) + '" style="color:' + esc(textCol) + ';text-decoration:none;">' + esc(mobile) + '</a>');
 
 		var webParts = [];
-		if (email) webParts.push('<a' + (isPreview ? ' data-ses-role="accent"' : '') + ' href="mailto:' + esc(email) + '" style="color:' + esc(accent) + ';text-decoration:none;">' + esc(email) + '</a>');
-		if (website) webParts.push('<a' + (isPreview ? ' data-ses-role="accent"' : '') + ' href="' + esc(website) + '" style="color:' + esc(accent) + ';text-decoration:none;">' + esc(website.replace(/^https?:\/\//i, '').replace(/\/+$/, '')) + '</a>');
+		if (email) webParts.push('<a' + (isPreview ? ' data-shanes-role="accent"' : '') + ' href="mailto:' + esc(email) + '" style="color:' + esc(accent) + ';text-decoration:none;">' + esc(email) + '</a>');
+		if (website) webParts.push('<a' + (isPreview ? ' data-shanes-role="accent"' : '') + ' href="' + esc(website) + '" style="color:' + esc(accent) + ';text-decoration:none;">' + esc(website.replace(/^https?:\/\//i, '').replace(/\/+$/, '')) + '</a>');
 
 		var socials = [];
-		[['ses_linkedin', 'LinkedIn'], ['ses_instagram', 'Instagram'], ['ses_x_url', 'X'], ['ses_facebook', 'Facebook']].forEach(function (pair) {
+		[['shanes_linkedin', 'LinkedIn'], ['shanes_instagram', 'Instagram'], ['shanes_x_url', 'X'], ['shanes_facebook', 'Facebook']].forEach(function (pair) {
 			var u = val(pair[0]);
-			if (u) socials.push('<a' + (isPreview ? ' data-ses-role="accent"' : '') + ' href="' + esc(u) + '" style="color:' + esc(accent) + ';text-decoration:none;font-weight:600;font-size:12px;">' + pair[1] + '</a>');
+			if (u) socials.push('<a' + (isPreview ? ' data-shanes-role="accent"' : '') + ' href="' + esc(u) + '" style="color:' + esc(accent) + ';text-decoration:none;font-weight:600;font-size:12px;">' + pair[1] + '</a>');
 		});
 
 		var details = '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-family:' + font + ';font-size:13px;line-height:1.45;color:' + esc(textCol) + ';">';
-		if (name) details += '<tr><td' + (isPreview ? ' data-ses-role="text"' : '') + ' style="padding:0 0 2px 0;font-size:16px;font-weight:700;color:' + esc(textCol) + ';line-height:1.25;">' + esc(name) + '</td></tr>';
+		if (name) details += '<tr><td' + (isPreview ? ' data-shanes-role="text"' : '') + ' style="padding:0 0 2px 0;font-size:16px;font-weight:700;color:' + esc(textCol) + ';line-height:1.25;">' + esc(name) + '</td></tr>';
 		if (role || company) {
 			var sub = (role ? esc(role) : '') + (role && company ? ' &bull; ' : '') + (company ? esc(company) : '');
-			details += '<tr><td' + (isPreview ? ' data-ses-role="accent"' : '') + ' style="padding:0 0 8px 0;font-size:13px;font-weight:600;color:' + esc(accent) + ';line-height:1.3;">' + sub + '</td></tr>';
+			details += '<tr><td' + (isPreview ? ' data-shanes-role="accent"' : '') + ' style="padding:0 0 8px 0;font-size:13px;font-weight:600;color:' + esc(accent) + ';line-height:1.3;">' + sub + '</td></tr>';
 		}
-		if (contactParts.length) details += '<tr><td' + (isPreview ? ' data-ses-role="text"' : '') + ' style="padding:0 0 2px 0;font-size:12.5px;color:' + esc(textCol) + ';">' + contactParts.join(' &nbsp;|&nbsp; ') + '</td></tr>';
+		if (contactParts.length) details += '<tr><td' + (isPreview ? ' data-shanes-role="text"' : '') + ' style="padding:0 0 2px 0;font-size:12.5px;color:' + esc(textCol) + ';">' + contactParts.join(' &nbsp;|&nbsp; ') + '</td></tr>';
 		if (webParts.length) details += '<tr><td style="padding:0 0 2px 0;font-size:12.5px;">' + webParts.join(' &nbsp;|&nbsp; ') + '</td></tr>';
-		if (address) details += '<tr><td' + (isPreview ? ' data-ses-role="muted"' : '') + ' style="padding:2px 0 0 0;font-size:12px;color:' + esc(mutedCol) + ';">' + esc(address) + '</td></tr>';
+		if (address) details += '<tr><td' + (isPreview ? ' data-shanes-role="muted"' : '') + ' style="padding:2px 0 0 0;font-size:12px;color:' + esc(mutedCol) + ';">' + esc(address) + '</td></tr>';
 		if (socials.length) details += '<tr><td style="padding:8px 0 0 0;font-size:12px;">' + socials.join(' &nbsp;&middot;&nbsp; ') + '</td></tr>';
 		details += '</table>';
 
@@ -96,7 +96,7 @@
 			if (logoImg) body += '<div style="margin-bottom:8px;">' + logoImg + '</div>';
 			body += details + '</td></tr></table>';
 		} else if (layout === 'executive-card') {
-			body += '<table' + (isPreview ? ' data-ses-role="card"' : '') + ' role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-family:' + font + ';border:1px solid #e2e8f0;border-top:3px solid ' + esc(accent) + ';border-radius:8px;background-color:#ffffff;"><tr>';
+			body += '<table' + (isPreview ? ' data-shanes-role="card"' : '') + ' role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-family:' + font + ';border:1px solid #e2e8f0;border-top:3px solid ' + esc(accent) + ';border-radius:8px;background-color:#ffffff;"><tr>';
 			if (logoImg) {
 				body += '<td style="padding:14px 14px 14px 16px;vertical-align:top;">' + logoImg + '</td>';
 				body += '<td style="padding:14px 18px 14px 4px;vertical-align:top;">' + details + '</td>';
@@ -123,18 +123,18 @@
 			out += '<tr><td style="padding:12px 0 0 0;">' + bImg + '</td></tr>';
 		}
 		if (disclaimer) {
-			out += '<tr><td' + (isPreview ? ' data-ses-role="muted"' : '') + ' style="padding:10px 0 0 0;font-size:11px;line-height:1.4;color:' + esc(mutedCol) + ';">' + esc(disclaimer) + '</td></tr>';
+			out += '<tr><td' + (isPreview ? ' data-shanes-role="muted"' : '') + ' style="padding:10px 0 0 0;font-size:11px;line-height:1.4;color:' + esc(mutedCol) + ';">' + esc(disclaimer) + '</td></tr>';
 		}
 		out += '</table>';
 
 		if (layout === 'studio-badge-card') {
-			out = '<table' + (isPreview ? ' data-ses-role="card"' : '') + ' role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:460px;background-color:#fef8eb;border:1px solid #fde68a;border-left:4px solid ' + esc(accent) + ';border-radius:8px;"><tr><td style="padding:14px 16px;">' + out + '</td></tr></table>';
+			out = '<table' + (isPreview ? ' data-shanes-role="card"' : '') + ' role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:460px;background-color:#fef8eb;border:1px solid #fde68a;border-left:4px solid ' + esc(accent) + ';border-radius:8px;"><tr><td style="padding:14px 16px;">' + out + '</td></tr></table>';
 		} else if (layout === 'compact-divider-box') {
-			out = '<table' + (isPreview ? ' data-ses-role="card"' : '') + ' role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:460px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:8px;"><tr><td style="padding:14px 16px;">' + out + '</td></tr></table>';
+			out = '<table' + (isPreview ? ' data-shanes-role="card"' : '') + ' role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:460px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:8px;"><tr><td style="padding:14px 16px;">' + out + '</td></tr></table>';
 		} else if (layout === 'modern-split-pill') {
-			out = '<table' + (isPreview ? ' data-ses-role="card"' : '') + ' role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:460px;background-color:#ffffff;border:1px solid #cbd5e1;border-top:4px solid ' + esc(accent) + ';border-bottom:2px solid #0f172a;border-radius:8px;"><tr><td style="padding:14px 16px;">' + out + '</td></tr></table>';
+			out = '<table' + (isPreview ? ' data-shanes-role="card"' : '') + ' role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:460px;background-color:#ffffff;border:1px solid #cbd5e1;border-top:4px solid ' + esc(accent) + ';border-bottom:2px solid #0f172a;border-radius:8px;"><tr><td style="padding:14px 16px;">' + out + '</td></tr></table>';
 		} else if (layout === 'minimal-monogram-strip') {
-			out = '<table' + (isPreview ? ' data-ses-role="card"' : '') + ' role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:460px;background-color:#faf7f2;border:1px solid #e5dfd5;border-top:3px solid #0f172a;border-radius:8px;"><tr><td style="padding:14px 16px;">' + out + '</td></tr></table>';
+			out = '<table' + (isPreview ? ' data-shanes-role="card"' : '') + ' role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:460px;background-color:#faf7f2;border:1px solid #e5dfd5;border-top:3px solid #0f172a;border-radius:8px;"><tr><td style="padding:14px 16px;">' + out + '</td></tr></table>';
 		}
 
 		return out;
@@ -144,23 +144,23 @@
 		outputEl.innerHTML = buildHtml(true);
 	}
 
-	root.querySelectorAll('[data-ses-live]').forEach(function (el) {
+	root.querySelectorAll('[data-shanes-live]').forEach(function (el) {
 		el.addEventListener('input', renderLive);
 		el.addEventListener('change', renderLive);
 	});
 
-	root.querySelectorAll('[data-ses-mode]').forEach(function (btn) {
+	root.querySelectorAll('[data-shanes-mode]').forEach(function (btn) {
 		btn.addEventListener('click', function () {
-			root.querySelectorAll('[data-ses-mode]').forEach(function (b) { b.classList.remove('is-active'); });
+			root.querySelectorAll('[data-shanes-mode]').forEach(function (b) { b.classList.remove('is-active'); });
 			btn.classList.add('is-active');
-			var mode = btn.getAttribute('data-ses-mode');
+			var mode = btn.getAttribute('data-shanes-mode');
 			canvasEl.classList.toggle('is-mobile', mode === 'mobile');
 			canvasEl.classList.toggle('is-dark', mode === 'dark');
 		});
 	});
 
 	// WordPress Media Library picker
-	root.querySelectorAll('.ses-media-btn').forEach(function (btn) {
+	root.querySelectorAll('.shanes-media-btn').forEach(function (btn) {
 		btn.addEventListener('click', function () {
 			if (typeof wp === 'undefined' || !wp.media) return;
 			var target = document.getElementById(btn.getAttribute('data-target'));
@@ -183,7 +183,7 @@
 		}, 3500);
 	}
 
-	document.getElementById('ses-copy-rich').addEventListener('click', function () {
+	document.getElementById('shanes-copy-rich').addEventListener('click', function () {
 		var html = buildHtml(false);
 		if (navigator.clipboard && window.ClipboardItem) {
 			var tmp = document.createElement('div');
@@ -215,13 +215,13 @@
 		showStatus('Copied signature — paste directly into your email client!');
 	}
 
-	document.getElementById('ses-copy-raw').addEventListener('click', function () {
+	document.getElementById('shanes-copy-raw').addEventListener('click', function () {
 		navigator.clipboard.writeText(buildHtml(false)).then(function () {
 			showStatus('Copied raw table HTML to clipboard.');
 		});
 	});
 
-	document.getElementById('ses-download-html').addEventListener('click', function () {
+	document.getElementById('shanes-download-html').addEventListener('click', function () {
 		var doc = '<!doctype html><html><head><meta charset="utf-8"></head><body>' + buildHtml(false) + '</body></html>';
 		var blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
 		var a = document.createElement('a');

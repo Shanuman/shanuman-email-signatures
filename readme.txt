@@ -22,7 +22,7 @@ Every signature is generated using pure, nested `<table>` HTML with 100% inline 
 * **1-Click Copy Rich HTML:** Copies rendered rich HTML straight to your clipboard so anyone can paste (`Ctrl+V` / `Cmd+V`) directly into Gmail, Outlook, or Apple Mail.
 * **Copy Raw HTML & Download `.html`:** Export clean standalone HTML for IT admins or Apple Mail signature files.
 * **WordPress Media Library Integration:** Host your logo, headshot, and optional promo banner directly on your own WordPress domain.
-* **Zero Bloat:** Pure vanilla JavaScript, zero frontend asset loading, and private `ses_signature` storage.
+* **Zero Bloat:** Pure vanilla JavaScript, zero frontend asset loading, and private `shanes_signature` storage.
 
 == Installation ==
 
