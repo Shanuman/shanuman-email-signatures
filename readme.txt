@@ -1,7 +1,7 @@
 === Shanuman Email Signatures ===
 Contributors: shanuman
 Tags: email signature, gmail signature, outlook signature, html signature, agency tools
-Requires at least: 5.8
+Requires at least: 6.0
 Tested up to: 7.2
 Stable tag: 1.0.0
 Requires PHP: 7.4

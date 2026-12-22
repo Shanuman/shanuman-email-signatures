@@ -50,6 +50,16 @@
 		var bannerLink = val('shanes_banner_link');
 		var disclaimer = val('shanes_disclaimer');
 
+		if (!isPreview) {
+			var dynCb = document.querySelector('input[name="ses_pro[dynamic_live_banner]"]');
+			if (dynCb && dynCb.checked && dynCb.dataset.liveImg && bannerUrl) {
+				bannerUrl = dynCb.dataset.liveImg;
+				if (dynCb.dataset.liveClick) {
+					bannerLink = dynCb.dataset.liveClick;
+				}
+			}
+		}
+
 		if (isPreview && typeof shanesAdminData !== 'undefined') {
 			if (!logoUrl && shanesAdminData.placeholderHeadshot) logoUrl = shanesAdminData.placeholderHeadshot;
 			if (!bannerUrl && shanesAdminData.placeholderBanner) bannerUrl = shanesAdminData.placeholderBanner;

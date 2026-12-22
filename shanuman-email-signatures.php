@@ -1,12 +1,12 @@
 <?php
 /**
  * Plugin Name: Shanuman Email Signatures
- * Plugin URI: https://github.com/Shanuman/shanuman-email-signatures
+ * Plugin URI: https://www.shanumanlabs.com/email-signatures/
  * Description: Lightweight, zero-jQuery WordPress email signature builder outputting clean, table-based HTML signatures that render reliably in Outlook, Gmail, and Apple Mail.
  * Version: 1.0.0
- * Requires at least: 5.8
+ * Requires at least: 6.0
  * Requires PHP: 7.4
- * Author: Shanuman
+ * Author: Shanuman Labs
  * Author URI: https://github.com/Shanuman/shanuman-email-signatures
  * Text Domain: shanuman-email-signatures
  * License: GPLv2 or later

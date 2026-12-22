@@ -46,7 +46,7 @@ class SHANES_CPT {
 	}
 
 	public static function get_default_config() {
-		return array(
+		$defaults = array(
 			'layout'       => 'classic-horizontal',
 			'accent_color' => '#a8640a',
 			'text_color'   => '#1e293b',
@@ -70,6 +70,7 @@ class SHANES_CPT {
 			'banner_link'  => '',
 			'disclaimer'   => 'This email and any attachments are confidential and intended solely for the addressee.',
 		);
+		return apply_filters( 'shanes_default_config', $defaults );
 	}
 
 	public static function get_config( $post_id ) {
