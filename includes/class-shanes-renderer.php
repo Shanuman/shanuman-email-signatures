@@ -102,10 +102,22 @@ class SHANES_Renderer {
 			$details_html .= '<tr><td data-shanes-role="accent" style="padding:0 0 8px 0;font-size:13px;font-weight:600;color:' . $accent . ';line-height:1.3;">' . $sub . '</td></tr>';
 		}
 		if ( ! empty( $contact_parts ) ) {
-			$details_html .= '<tr><td data-shanes-role="text" style="padding:0 0 2px 0;font-size:12.5px;color:' . $text_color . ';">' . implode( ' &nbsp;|&nbsp; ', $contact_parts ) . '</td></tr>';
+			$contact_count = count( $contact_parts );
+			$contact_spans = array();
+			foreach ( $contact_parts as $idx => $part ) {
+				$pad             = ( $idx < $contact_count - 1 ) ? 'padding-right:12px;' : '';
+				$contact_spans[] = '<span style="display:inline-block;white-space:nowrap;' . $pad . '">' . $part . '</span>';
+			}
+			$details_html .= '<tr><td data-shanes-role="text" style="padding:0 0 2px 0;font-size:12.5px;color:' . $text_color . ';">' . implode( ' ', $contact_spans ) . '</td></tr>';
 		}
 		if ( ! empty( $web_parts ) ) {
-			$details_html .= '<tr><td style="padding:0 0 2px 0;font-size:12.5px;">' . implode( ' &nbsp;|&nbsp; ', $web_parts ) . '</td></tr>';
+			$web_count = count( $web_parts );
+			$web_spans = array();
+			foreach ( $web_parts as $idx => $part ) {
+				$pad         = ( $idx < $web_count - 1 ) ? 'padding-right:12px;' : '';
+				$web_spans[] = '<span style="display:inline-block;white-space:nowrap;' . $pad . '">' . $part . '</span>';
+			}
+			$details_html .= '<tr><td style="padding:0 0 2px 0;font-size:12.5px;">' . implode( ' ', $web_spans ) . '</td></tr>';
 		}
 		if ( $address !== '' ) {
 			$details_html .= '<tr><td data-shanes-role="muted" style="padding:2px 0 0 0;font-size:12px;color:' . $muted_color . ';">' . $address . '</td></tr>';

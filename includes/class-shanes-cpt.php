@@ -246,12 +246,12 @@ class SHANES_CPT {
 					</div>
 					<div class="shanes-field-row">
 						<div class="shanes-field">
-							<label for="shanes_banner_url"><?php esc_html_e( 'Promo / Seasonal Banner URL', 'shanuman-email-signatures' ); ?></label>
+							<label for="shanes_banner_url"><?php esc_html_e( 'Default / Evergreen Banner URL', 'shanuman-email-signatures' ); ?></label>
 							<div class="shanes-media-row">
-								<input type="url" id="shanes_banner_url" name="shanes_config[banner_url]" value="<?php echo esc_attr( $c['banner_url'] ); ?>" data-shanes-live placeholder="Optional banner image">
+								<input type="url" id="shanes_banner_url" name="shanes_config[banner_url]" value="<?php echo esc_attr( $c['banner_url'] ); ?>" data-shanes-live placeholder="Optional default banner image">
 								<button type="button" class="button shanes-media-btn" data-target="shanes_banner_url"><?php esc_html_e( 'Choose', 'shanuman-email-signatures' ); ?></button>
 							</div>
-							<p class="description shanes-field-hint"><?php esc_html_e( 'Recommended: 920 × 160 px PNG or JPG (locks automatically to 460 px signature width).', 'shanuman-email-signatures' ); ?></p>
+							<p class="description shanes-field-hint"><?php esc_html_e( 'Recommended: 920 × 160 px PNG or JPG (460 px display width). Shown automatically whenever no scheduled campaign banner is active.', 'shanuman-email-signatures' ); ?></p>
 						</div>
 						<div class="shanes-field">
 							<label for="shanes_banner_link"><?php esc_html_e( 'Banner Click URL', 'shanuman-email-signatures' ); ?></label>

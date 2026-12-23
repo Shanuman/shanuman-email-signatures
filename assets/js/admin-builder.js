@@ -85,8 +85,20 @@
 			var sub = (role ? esc(role) : '') + (role && company ? ' &bull; ' : '') + (company ? esc(company) : '');
 			details += '<tr><td' + (isPreview ? ' data-shanes-role="accent"' : '') + ' style="padding:0 0 8px 0;font-size:13px;font-weight:600;color:' + esc(accent) + ';line-height:1.3;">' + sub + '</td></tr>';
 		}
-		if (contactParts.length) details += '<tr><td' + (isPreview ? ' data-shanes-role="text"' : '') + ' style="padding:0 0 2px 0;font-size:12.5px;color:' + esc(textCol) + ';">' + contactParts.join(' &nbsp;|&nbsp; ') + '</td></tr>';
-		if (webParts.length) details += '<tr><td style="padding:0 0 2px 0;font-size:12.5px;">' + webParts.join(' &nbsp;|&nbsp; ') + '</td></tr>';
+		if (contactParts.length) {
+			var contactSpans = contactParts.map(function (part, idx) {
+				var pad = idx < contactParts.length - 1 ? 'padding-right:12px;' : '';
+				return '<span style="display:inline-block;white-space:nowrap;' + pad + '">' + part + '</span>';
+			});
+			details += '<tr><td' + (isPreview ? ' data-shanes-role="text"' : '') + ' style="padding:0 0 2px 0;font-size:12.5px;color:' + esc(textCol) + ';">' + contactSpans.join(' ') + '</td></tr>';
+		}
+		if (webParts.length) {
+			var webSpans = webParts.map(function (part, idx) {
+				var pad = idx < webParts.length - 1 ? 'padding-right:12px;' : '';
+				return '<span style="display:inline-block;white-space:nowrap;' + pad + '">' + part + '</span>';
+			});
+			details += '<tr><td style="padding:0 0 2px 0;font-size:12.5px;">' + webSpans.join(' ') + '</td></tr>';
+		}
 		if (address) details += '<tr><td' + (isPreview ? ' data-shanes-role="muted"' : '') + ' style="padding:2px 0 0 0;font-size:12px;color:' + esc(mutedCol) + ';">' + esc(address) + '</td></tr>';
 		if (socials.length) details += '<tr><td style="padding:8px 0 0 0;font-size:12px;">' + socials.join(' &nbsp;&middot;&nbsp; ') + '</td></tr>';
 		details += '</table>';
